@@ -6,9 +6,4 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
-  <ItemGroup>
-    <Folder Include="Yardimcilar\" />
-    <Folder Include="Varliklar\" />
-  </ItemGroup>
-
 </Project>
