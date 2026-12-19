@@ -23,4 +23,31 @@ public class Doktor : Kisi
     // Kisi sınıfındaki soyut metodu Doktor'a göre dolduruyoruz
     public override string OzetBilgi()
         => $"{Unvan} {TamAd} - {Poliklinik?.Ad ?? "Poliklinik belirtilmemiş"}";
+
+    /// <summary>
+    /// Verilen gün için doktorun tüm randevu saatlerini (slotlarını) üretir.
+    /// </summary>
+    public List<DateTime> GunlukSlotlar(DateTime gun)
+    {
+        var slotlar = new List<DateTime>();
+
+        foreach (CalismaSaati blok in CalismaSaatleri
+                     .Where(c => c.Gun == gun.DayOfWeek)
+                     .OrderBy(c => c.BaslangicSaati))
+        {
+            if (blok.RandevuSuresiDakika <= 0)
+                continue;
+
+            DateTime zaman = gun.Date + blok.BaslangicSaati;
+            DateTime bitis = gun.Date + blok.BitisSaati;
+
+            while (zaman.AddMinutes(blok.RandevuSuresiDakika) <= bitis)
+            {
+                slotlar.Add(zaman);
+                zaman = zaman.AddMinutes(blok.RandevuSuresiDakika);
+            }
+        }
+
+        return slotlar;
+    }
 }
