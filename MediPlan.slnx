@@ -1,1 +1,6 @@
-<Solution />
+<Solution>
+  <Project Path="MediPlan.Data/MediPlan.Data.csproj" />
+  <Project Path="MediPlan.Domain/MediPlan.Domain.csproj" />
+  <Project Path="MediPlan.Services/MediPlan.Services.csproj" />
+  <Project Path="MediPlan.WinForms/MediPlan.WinForms.csproj" />
+</Solution>
