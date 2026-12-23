@@ -1,4 +1,5 @@
 ﻿using MediPlan.Domain.Enumlar;
+using MediPlan.Domain.Hatalar;
 using MediPlan.Domain.Varliklar;
 
 namespace MediPlan.Services;
@@ -23,6 +24,15 @@ public class OturumBilgisi
     /// </summary>
     public bool YetkiVarMi(params KullaniciRolu[] izinliRoller)
         => AktifKullanici is not null && izinliRoller.Contains(AktifKullanici.Rol);
+
+    /// <summary>
+    /// Yetkisi olmayan biri işlem yapmaya çalışırsa hata fırlatır.
+    /// </summary>
+    public void YetkiGerektir(params KullaniciRolu[] izinliRoller)
+    {
+        if (!YetkiVarMi(izinliRoller))
+            throw new MediPlanHatasi("Bu işlem için yetkiniz bulunmuyor.");
+    }
 
     public void OturumuAc(Kullanici kullanici) => AktifKullanici = kullanici;
 
