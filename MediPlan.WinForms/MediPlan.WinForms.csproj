@@ -9,6 +9,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="DevExpress.Win.Design" Version="26.1.5" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\MediPlan.Data\MediPlan.Data.csproj" />
     <ProjectReference Include="..\MediPlan.Domain\MediPlan.Domain.csproj" />
     <ProjectReference Include="..\MediPlan.Services\MediPlan.Services.csproj" />
