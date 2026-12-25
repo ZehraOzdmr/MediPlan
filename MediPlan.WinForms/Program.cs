@@ -1,5 +1,6 @@
 using DevExpress.XtraEditors;
 using MediPlan.Services;
+using MediPlan.Services.YapayZeka;
 using MediPlan.WinForms.Baslangic;
 using MediPlan.WinForms.Formlar;
 
@@ -30,14 +31,25 @@ internal static class Program
             return;
         }
 
-        // 3. Giriş penceresi. Giriş yapılmadan pencere kapatılırsa program kapanır.
-        using (var girisFormu = new GirisFormu(UygulamaHizmetleri.Al<GirisServisi>()))
+        // 3. Giriş penceresi, ardından ana pencere.
+        //    Kullanıcı "Oturumu Kapat" derse giriş penceresi tekrar açılır.
+        bool yenidenGiris;
+        do
         {
-            if (girisFormu.ShowDialog() != DialogResult.OK)
-                return;
-        }
+            using (var girisFormu = new GirisFormu(UygulamaHizmetleri.Al<GirisServisi>()))
+            {
+                if (girisFormu.ShowDialog() != DialogResult.OK)
+                    return; // giriş yapılmadan kapatıldı, program biter
+            }
 
-        // 4. Ana pencere. (Form1 geçici, yakında gerçek ana pencere gelecek.)
-        Application.Run(new Form1());
+            var anaPencere = new AnaPencere(
+                UygulamaHizmetleri.Al<OturumBilgisi>(),
+                UygulamaHizmetleri.Al<GirisServisi>(),
+                UygulamaHizmetleri.Al<IYapayZekaServisi>());
+
+            Application.Run(anaPencere);
+            yenidenGiris = anaPencere.YenidenGirisIstendi;
+        }
+        while (yenidenGiris);
     }
 }
