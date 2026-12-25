@@ -23,11 +23,17 @@ public class HastaServisi
     }
 
     public List<Hasta> Listele()
-        => _hastaDeposu.Sorgu()
-            .OrderBy(h => h.Ad)
-            .ThenBy(h => h.Soyad)
-            .ToList();
+    {
+        // Veritabanı Türkçe harfleri doğru sıralayamaz (İ en sona düşer),
+        // bu yüzden kayıtları çekip sıralamayı Türkçe kurallarla bellekte yapıyoruz.
+        var turkce = StringComparer.Create(CultureInfo.GetCultureInfo("tr-TR"), ignoreCase: true);
 
+        return _hastaDeposu.Sorgu()
+            .ToList()
+            .OrderBy(h => h.Ad, turkce)
+            .ThenBy(h => h.Soyad, turkce)
+            .ToList();
+    }
     /// <summary>
     /// Ad, soyad, TC kimlik no veya telefona göre arar. Büyük/küçük harf ve Türkçe karakterlere duyarsızdır.
     /// </summary>
