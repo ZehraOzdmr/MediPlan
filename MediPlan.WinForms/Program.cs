@@ -1,5 +1,7 @@
 using DevExpress.XtraEditors;
+using MediPlan.Services;
 using MediPlan.WinForms.Baslangic;
+using MediPlan.WinForms.Formlar;
 
 namespace MediPlan.WinForms;
 
@@ -28,7 +30,14 @@ internal static class Program
             return;
         }
 
-        // 3. Pencereyi aç. (Form1 geçici, yakında giriş formu gelecek.)
+        // 3. Giriş penceresi. Giriş yapılmadan pencere kapatılırsa program kapanır.
+        using (var girisFormu = new GirisFormu(UygulamaHizmetleri.Al<GirisServisi>()))
+        {
+            if (girisFormu.ShowDialog() != DialogResult.OK)
+                return;
+        }
+
+        // 4. Ana pencere. (Form1 geçici, yakında gerçek ana pencere gelecek.)
         Application.Run(new Form1());
     }
 }
