@@ -100,13 +100,20 @@ public class AnaPencere : XtraForm
         var muayeneMenusu = new BarSubItem(_barYoneticisi, "&Muayene");
         muayeneMenusu.AddItem(Dugme("&Bugünkü Hastalarım", MuayeneListesiAc));
 
+        var yonetimMenusu = new BarSubItem(_barYoneticisi, "Yö&netim");
+        yonetimMenusu.AddItem(Dugme("&Poliklinikler", PoliklinikListesiAc));
+        yonetimMenusu.AddItem(Dugme("&Doktorlar", DoktorListesiAc));
+
+
         var yardimMenusu = new BarSubItem(_barYoneticisi, "&Yardım");
         yardimMenusu.AddItem(Dugme("&Hakkında", HakkindaGoster));
 
-        // Muayene menüsü sadece doktor girişinde görünür.
+        // Muayene menüsü sadece doktor, Yönetim menüsü sadece yönetici girişinde görünür.
         var menuOgeleri = new List<BarItem> { dosyaMenusu, hastaMenusu, randevuMenusu };
         if (_oturum.DoktorMu)
             menuOgeleri.Add(muayeneMenusu);
+        if (_oturum.YoneticiMi)
+            menuOgeleri.Add(yonetimMenusu);
         menuOgeleri.Add(gorunumMenusu);
         menuOgeleri.Add(yardimMenusu);
 
@@ -195,6 +202,15 @@ public class AnaPencere : XtraForm
                 UygulamaHizmetleri.Al<RandevuServisi>(),
                 _yapayZeka,
                 randevuId)));
+
+    private void PoliklinikListesiAc()
+        => SayfaAc(() => new PoliklinikListesiFormu(
+            UygulamaHizmetleri.Al<PoliklinikServisi>(),
+            UygulamaHizmetleri.Al<DoktorServisi>()));
+    private void DoktorListesiAc()
+    => SayfaAc(() => new DoktorListesiFormu(
+        UygulamaHizmetleri.Al<DoktorServisi>(),
+        UygulamaHizmetleri.Al<PoliklinikServisi>()));
 
     private void AktifSayfayiYenile()
     {
