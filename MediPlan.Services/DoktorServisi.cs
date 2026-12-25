@@ -76,6 +76,10 @@ public class DoktorServisi
     {
         _oturum.YetkiGerektir(KullaniciRolu.Yonetici);
         PoliklinikGecerliMi(doktor);
+
+        // Poliklinik bilgisi sadece PoliklinikId üzerinden bağlanır (Ekle'deki gibi).
+        doktor.Poliklinik = null;
+
         _doktorDeposu.Guncelle(doktor);
     }
 
