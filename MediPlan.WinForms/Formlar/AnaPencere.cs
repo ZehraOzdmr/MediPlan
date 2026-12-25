@@ -88,10 +88,13 @@ public class AnaPencere : XtraForm
         var hastaMenusu = new BarSubItem(_barYoneticisi, "&Hasta");
         hastaMenusu.AddItem(Dugme("Hasta &Listesi", HastaListesiAc));
 
+        var randevuMenusu = new BarSubItem(_barYoneticisi, "&Randevu");
+        randevuMenusu.AddItem(Dugme("Randevu &Listesi", RandevuListesiAc));
+
         var yardimMenusu = new BarSubItem(_barYoneticisi, "&Yardım");
         yardimMenusu.AddItem(Dugme("&Hakkında", HakkindaGoster));
 
-        menu.AddItems(new BarItem[] { dosyaMenusu, hastaMenusu, gorunumMenusu, yardimMenusu });
+        menu.AddItems(new BarItem[] { dosyaMenusu, hastaMenusu, randevuMenusu, gorunumMenusu, yardimMenusu });
 
         // ---- Alt durum çubuğu ----
         var durum = new Bar(_barYoneticisi, "Durum çubuğu");
@@ -153,9 +156,14 @@ public class AnaPencere : XtraForm
         sayfa.Show();
     }
 
-     
     private void HastaListesiAc()
-    => SayfaAc(() => new HastaListesiFormu(UygulamaHizmetleri.Al<HastaServisi>(), _oturum));
+        => SayfaAc(() => new HastaListesiFormu(UygulamaHizmetleri.Al<HastaServisi>(), _oturum));
+
+    private void RandevuListesiAc()
+        => SayfaAc(() => new RandevuListesiFormu(
+            UygulamaHizmetleri.Al<RandevuServisi>(),
+            UygulamaHizmetleri.Al<DoktorServisi>(),
+            _oturum));
 
     private void AktifSayfayiYenile()
     {
