@@ -11,7 +11,7 @@ namespace MediPlan.WinForms.Baslangic;
 public static class TemaYoneticisi
 {
     // Turkuaz ana renk (#0D9488). DevExpress kontrolleri bunu vurgu rengi olarak kullanır.
-    private static readonly Color AnaRenk = Color.FromArgb(13, 148, 136);
+    public static readonly Color AnaRenk = Color.FromArgb(13, 148, 136);
 
     // Tema seçimi veritabanıyla aynı klasörde, küçük bir metin dosyasında saklanır.
     private static readonly string AyarDosyasi = Path.Combine(
