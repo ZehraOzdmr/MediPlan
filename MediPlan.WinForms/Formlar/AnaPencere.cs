@@ -158,12 +158,17 @@ public class AnaPencere : XtraForm
 
     private void HastaListesiAc()
         => SayfaAc(() => new HastaListesiFormu(UygulamaHizmetleri.Al<HastaServisi>(), _oturum));
-
     private void RandevuListesiAc()
-        => SayfaAc(() => new RandevuListesiFormu(
+    => SayfaAc(() => new RandevuListesiFormu(
+        UygulamaHizmetleri.Al<RandevuServisi>(),
+        UygulamaHizmetleri.Al<DoktorServisi>(),
+        _oturum,
+        () => new YeniRandevuFormu(
             UygulamaHizmetleri.Al<RandevuServisi>(),
+            UygulamaHizmetleri.Al<HastaServisi>(),
             UygulamaHizmetleri.Al<DoktorServisi>(),
-            _oturum));
+            UygulamaHizmetleri.Al<PoliklinikServisi>(),
+            _yapayZeka)));
 
     private void AktifSayfayiYenile()
     {

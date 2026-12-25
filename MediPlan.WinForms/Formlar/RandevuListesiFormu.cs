@@ -17,7 +17,7 @@ namespace MediPlan.WinForms.Formlar;
 
 /// <summary>
 /// Günlük randevu listesi. Tarihe, doktora, duruma ve hasta adına göre süzülür.
-/// Yönetici ve sekreter randevunun durumunu (geldi, gelmedi, iptal) buradan değiştirir.
+/// Yönetici ve sekreter buradan yeni randevu verir ve randevunun durumunu (geldi, gelmedi, iptal) değiştirir.
 /// </summary>
 public class RandevuListesiFormu : TemelSayfaFormu
 {
@@ -25,7 +25,8 @@ public class RandevuListesiFormu : TemelSayfaFormu
 
     private readonly RandevuServisi _randevuServisi;
     private readonly DoktorServisi _doktorServisi;
-    private readonly bool _durumDegistirmeYetkisiVar;
+    private readonly Func<YeniRandevuFormu> _yeniRandevuFormuUret;
+    private readonly bool _duzenlemeYetkisiVar;
 
     // Filtre satırı
     private readonly DateEdit _tarihSecici = new();
@@ -37,6 +38,7 @@ public class RandevuListesiFormu : TemelSayfaFormu
     private readonly TextEdit _aramaKutusu = new();
 
     // İşlem satırı
+    private readonly SimpleButton _yeniRandevuDugmesi = new() { Text = "Yeni Randevu" };
     private readonly SimpleButton _geldiDugmesi = new() { Text = "Geldi" };
     private readonly SimpleButton _gelmediDugmesi = new() { Text = "Gelmedi" };
     private readonly SimpleButton _iptalDugmesi = new() { Text = "İptal Et" };
@@ -49,12 +51,17 @@ public class RandevuListesiFormu : TemelSayfaFormu
     // Ekran kurulurken filtre olaylarının boşuna veritabanına gitmesini engeller
     private bool _yukleniyor;
 
-    public RandevuListesiFormu(RandevuServisi randevuServisi, DoktorServisi doktorServisi, OturumBilgisi oturum)
+    public RandevuListesiFormu(
+        RandevuServisi randevuServisi,
+        DoktorServisi doktorServisi,
+        OturumBilgisi oturum,
+        Func<YeniRandevuFormu> yeniRandevuFormuUret)
         : base("Randevular")
     {
         _randevuServisi = randevuServisi;
         _doktorServisi = doktorServisi;
-        _durumDegistirmeYetkisiVar = oturum.YetkiVarMi(KullaniciRolu.Yonetici, KullaniciRolu.Sekreter);
+        _yeniRandevuFormuUret = yeniRandevuFormuUret;
+        _duzenlemeYetkisiVar = oturum.YetkiVarMi(KullaniciRolu.Yonetici, KullaniciRolu.Sekreter);
 
         _yukleniyor = true;
         ArayuzuKur(oturum.DoktorMu);
@@ -105,11 +112,15 @@ public class RandevuListesiFormu : TemelSayfaFormu
         });
 
         // İşlem satırı
+        DugmeBoyutlandir(_yeniRandevuDugmesi, 130);
+        _yeniRandevuDugmesi.Appearance.BackColor = Baslangic.TemaYoneticisi.AnaRenk;
+        _yeniRandevuDugmesi.Appearance.ForeColor = Color.White;
+        _yeniRandevuDugmesi.Appearance.Options.UseBackColor = true;
+        _yeniRandevuDugmesi.Appearance.Options.UseForeColor = true;
+        _yeniRandevuDugmesi.Enabled = _duzenlemeYetkisiVar;
+        _yeniRandevuDugmesi.Click += (s, e) => YeniRandevuAc();
+
         DugmeBoyutlandir(_geldiDugmesi, 110);
-        _geldiDugmesi.Appearance.BackColor = Baslangic.TemaYoneticisi.AnaRenk;
-        _geldiDugmesi.Appearance.ForeColor = Color.White;
-        _geldiDugmesi.Appearance.Options.UseBackColor = true;
-        _geldiDugmesi.Appearance.Options.UseForeColor = true;
         _geldiDugmesi.Click += (s, e) => DurumuDegistir(RandevuDurumu.Geldi, null);
 
         DugmeBoyutlandir(_gelmediDugmesi, 110);
@@ -126,7 +137,7 @@ public class RandevuListesiFormu : TemelSayfaFormu
         FlowLayoutPanel islemler = AkisPaneliOlustur();
         islemler.Controls.AddRange(new Control[]
         {
-            _geldiDugmesi, _gelmediDugmesi, _iptalDugmesi, _yenileDugmesi
+            _yeniRandevuDugmesi, _geldiDugmesi, _gelmediDugmesi, _iptalDugmesi, _yenileDugmesi
         });
 
         // Tablo
@@ -331,9 +342,27 @@ public class RandevuListesiFormu : TemelSayfaFormu
         bool planlandi = satir?.Durum == RandevuDurumu.Planlandi;
         bool geldi = satir?.Durum == RandevuDurumu.Geldi;
 
-        _geldiDugmesi.Enabled = _durumDegistirmeYetkisiVar && planlandi;
-        _gelmediDugmesi.Enabled = _durumDegistirmeYetkisiVar && planlandi;
-        _iptalDugmesi.Enabled = _durumDegistirmeYetkisiVar && (planlandi || geldi);
+        _geldiDugmesi.Enabled = _duzenlemeYetkisiVar && planlandi;
+        _gelmediDugmesi.Enabled = _duzenlemeYetkisiVar && planlandi;
+        _iptalDugmesi.Enabled = _duzenlemeYetkisiVar && (planlandi || geldi);
+    }
+
+    private void YeniRandevuAc()
+    {
+        using YeniRandevuFormu pencere = _yeniRandevuFormuUret();
+
+        if (pencere.ShowDialog(this) != DialogResult.OK || pencere.OlusturulanRandevu is not { } randevu)
+            return;
+
+        // Yeni randevunun günü açılsın ve hiçbir filtre onu gizlemesin
+        _yukleniyor = true;
+        _tarihSecici.DateTime = randevu.BaslangicZamani.Date;
+        _doktorSecici.SelectedIndex = 0;
+        _durumSecici.SelectedIndex = 0;
+        _aramaKutusu.Text = string.Empty;
+        _yukleniyor = false;
+
+        ListeyiYukle(randevu.Id);
     }
 
     private void DurumuDegistir(RandevuDurumu yeniDurum, string? onayMetni)
