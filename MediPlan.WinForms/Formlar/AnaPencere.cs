@@ -58,8 +58,14 @@ public class AnaPencere : XtraForm
         _saatZamanlayicisi.Start();
         FormClosed += (_, _) => _saatZamanlayicisi.Dispose();
 
-        // Pencere açılınca ilk sekme olarak panel gelir.
-        Load += (_, _) => SayfaAc(() => new PanoFormu());
+        // Pencere açılınca ilk sekme olarak panel gelir. Doktorun ikinci sekmesi muayene listesidir.
+        Load += (_, _) =>
+        {
+            SayfaAc(() => new PanoFormu());
+
+            if (_oturum.DoktorMu)
+                MuayeneListesiAc();
+        };
     }
 
     private void MenuVeDurumCubuguOlustur()
@@ -91,10 +97,20 @@ public class AnaPencere : XtraForm
         var randevuMenusu = new BarSubItem(_barYoneticisi, "&Randevu");
         randevuMenusu.AddItem(Dugme("Randevu &Listesi", RandevuListesiAc));
 
+        var muayeneMenusu = new BarSubItem(_barYoneticisi, "&Muayene");
+        muayeneMenusu.AddItem(Dugme("&Bugünkü Hastalarım", MuayeneListesiAc));
+
         var yardimMenusu = new BarSubItem(_barYoneticisi, "&Yardım");
         yardimMenusu.AddItem(Dugme("&Hakkında", HakkindaGoster));
 
-        menu.AddItems(new BarItem[] { dosyaMenusu, hastaMenusu, randevuMenusu, gorunumMenusu, yardimMenusu });
+        // Muayene menüsü sadece doktor girişinde görünür.
+        var menuOgeleri = new List<BarItem> { dosyaMenusu, hastaMenusu, randevuMenusu };
+        if (_oturum.DoktorMu)
+            menuOgeleri.Add(muayeneMenusu);
+        menuOgeleri.Add(gorunumMenusu);
+        menuOgeleri.Add(yardimMenusu);
+
+        menu.AddItems(menuOgeleri.ToArray());
 
         // ---- Alt durum çubuğu ----
         var durum = new Bar(_barYoneticisi, "Durum çubuğu");
@@ -158,17 +174,27 @@ public class AnaPencere : XtraForm
 
     private void HastaListesiAc()
         => SayfaAc(() => new HastaListesiFormu(UygulamaHizmetleri.Al<HastaServisi>(), _oturum));
+
     private void RandevuListesiAc()
-    => SayfaAc(() => new RandevuListesiFormu(
-        UygulamaHizmetleri.Al<RandevuServisi>(),
-        UygulamaHizmetleri.Al<DoktorServisi>(),
-        _oturum,
-        () => new YeniRandevuFormu(
+        => SayfaAc(() => new RandevuListesiFormu(
             UygulamaHizmetleri.Al<RandevuServisi>(),
-            UygulamaHizmetleri.Al<HastaServisi>(),
             UygulamaHizmetleri.Al<DoktorServisi>(),
-            UygulamaHizmetleri.Al<PoliklinikServisi>(),
-            _yapayZeka)));
+            _oturum,
+            () => new YeniRandevuFormu(
+                UygulamaHizmetleri.Al<RandevuServisi>(),
+                UygulamaHizmetleri.Al<HastaServisi>(),
+                UygulamaHizmetleri.Al<DoktorServisi>(),
+                UygulamaHizmetleri.Al<PoliklinikServisi>(),
+                _yapayZeka)));
+
+    private void MuayeneListesiAc()
+        => SayfaAc(() => new MuayeneListesiFormu(
+            UygulamaHizmetleri.Al<RandevuServisi>(),
+            _oturum,
+            randevuId => new MuayeneFormu(
+                UygulamaHizmetleri.Al<RandevuServisi>(),
+                _yapayZeka,
+                randevuId)));
 
     private void AktifSayfayiYenile()
     {
