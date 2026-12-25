@@ -85,10 +85,13 @@ public class AnaPencere : XtraForm
         _temaDugmesi = Dugme(TemaMetni(), TemaDegistir);
         gorunumMenusu.AddItem(_temaDugmesi).BeginGroup = true;
 
+        var hastaMenusu = new BarSubItem(_barYoneticisi, "&Hasta");
+        hastaMenusu.AddItem(Dugme("Hasta &Listesi", HastaListesiAc));
+
         var yardimMenusu = new BarSubItem(_barYoneticisi, "&Yardım");
         yardimMenusu.AddItem(Dugme("&Hakkında", HakkindaGoster));
 
-        menu.AddItems(new BarItem[] { dosyaMenusu, gorunumMenusu, yardimMenusu });
+        menu.AddItems(new BarItem[] { dosyaMenusu, hastaMenusu, gorunumMenusu, yardimMenusu });
 
         // ---- Alt durum çubuğu ----
         var durum = new Bar(_barYoneticisi, "Durum çubuğu");
@@ -149,6 +152,10 @@ public class AnaPencere : XtraForm
         sayfa.MdiParent = this;
         sayfa.Show();
     }
+
+     
+    private void HastaListesiAc()
+    => SayfaAc(() => new HastaListesiFormu(UygulamaHizmetleri.Al<HastaServisi>(), _oturum));
 
     private void AktifSayfayiYenile()
     {
