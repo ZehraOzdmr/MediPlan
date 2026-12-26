@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/Çözüm Öğeleri/">
+    <File Path="yapayzeka.ayarlar.ornek.json" />
+  </Folder>
   <Project Path="MediPlan.Data/MediPlan.Data.csproj" />
   <Project Path="MediPlan.Domain/MediPlan.Domain.csproj" />
   <Project Path="MediPlan.Services/MediPlan.Services.csproj" />
