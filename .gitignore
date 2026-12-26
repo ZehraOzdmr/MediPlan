@@ -361,3 +361,27 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# ---- MediPlan: GitHub'a gitmemesi gereken dosyalar ----
+
+# Yapay zekâ API anahtarını içeren yerel ayar dosyası (örnek dosya hariç)
+*.ayarlar.json
+!*.ayarlar.ornek.json
+.env
+.env.*
+
+# Yerel SQLite veritabanları
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# DevExpress lisans dosyası
+DevExpress_License*.txt
+
+# Derleme çıktıları ve Visual Studio'nun yerel dosyaları
+.vs/
+bin/
+obj/
+*.user
