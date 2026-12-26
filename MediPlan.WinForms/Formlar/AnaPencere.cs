@@ -50,6 +50,7 @@ public class AnaPencere : XtraForm
         MinimumSize = new Size(LogicalToDeviceUnits(960), LogicalToDeviceUnits(600));
 
         MenuVeDurumCubuguOlustur();
+
         SekmeliAlaniOlustur();
 
         // Saat bilgisi yarım dakikada bir güncellenir.
@@ -79,8 +80,13 @@ public class AnaPencere : XtraForm
         menu.OptionsBar.AllowQuickCustomization = false;
         _barYoneticisi.MainMenu = menu;
 
+        var disaAktarMenusu = new BarSubItem(_barYoneticisi, "&Dışa Aktar");
+        disaAktarMenusu.AddItem(Dugme("&Excel (.xlsx)", () => DisaAktarici.Aktar(ActiveMdiChild, DisaAktarici.Bicim.Excel)));
+        disaAktarMenusu.AddItem(Dugme("&PDF", () => DisaAktarici.Aktar(ActiveMdiChild, DisaAktarici.Bicim.Pdf)));
+
         var dosyaMenusu = new BarSubItem(_barYoneticisi, "&Dosya");
-        dosyaMenusu.AddItem(Dugme("Oturumu &Kapat", OturumuKapat));
+        dosyaMenusu.AddItem(disaAktarMenusu);
+        dosyaMenusu.AddItem(Dugme("Oturumu &Kapat", OturumuKapat)).BeginGroup = true;
         dosyaMenusu.AddItem(Dugme("&Çıkış", Close)).BeginGroup = true;
 
         var gorunumMenusu = new BarSubItem(_barYoneticisi, "&Görünüm");
