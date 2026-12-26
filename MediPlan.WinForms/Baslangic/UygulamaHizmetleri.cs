@@ -69,9 +69,9 @@ public static class UygulamaHizmetleri
         hizmetler.AddSingleton<DoktorServisi>();
         hizmetler.AddSingleton<RandevuServisi>();
         hizmetler.AddSingleton<IstatistikServisi>();
-
+  hizmetler.AddSingleton<IYapayZekaServisi, VarsayilanYapayZekaServisi>();
         // Yapay zeka: şimdilik yerel servis. Bulut servisine geçmek için sadece bu satır değişecek.
-        hizmetler.AddSingleton<IYapayZekaServisi, YerelYapayZekaServisi>();
+      
 
         _saglayici = hizmetler.BuildServiceProvider();
 
