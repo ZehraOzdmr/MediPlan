@@ -99,7 +99,7 @@ public class DoktorServisi
     private void PoliklinikGecerliMi(Doktor doktor)
     {
         if (!_poliklinikDeposu.Sorgu().Any(p => p.Id == doktor.PoliklinikId))
-            throw new DogrulamaHatasi("Geçerli bir poliklinik seçilmelidir.");
+            throw new DogrulamaHatasi("Geçerli poliklinik seçilmelidir.");
     }
 
     private static void VarsayilanCalismaSaatleriniEkle(Doktor doktor)
