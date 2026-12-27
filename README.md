@@ -6,6 +6,37 @@ Fırat Üniversitesi, Yazılım Mühendisliği – YMH219 Nesne Tabanlı Program
 
 MediPlan, bir kliniğin hasta, doktor, poliklinik ve randevu işlerini tek bir masaüstü uygulamasında toplar. Sekreter randevu verir, doktor muayene kaydını girer, yönetici poliklinik ve doktorları yönetir. Poliklinik önerisi ve hasta geçmişi özeti için yapay zekâ (Google Gemini) kullanılır.
 
+## Ekran görüntüleri
+
+**Giriş ve panel (açık ve koyu tema)**
+
+<p>
+  <img src="docs/ekran-goruntuleri/01-giris.png" alt="Giriş ekranı" width="32%">
+  <img src="docs/ekran-goruntuleri/02-panel-acik.png" alt="Panel, açık tema" width="32%">
+  <img src="docs/ekran-goruntuleri/03-panel-koyu.png" alt="Panel, koyu tema" width="32%">
+</p>
+
+**Randevu ve yapay zekâ ile poliklinik önerisi**
+
+<p>
+  <img src="docs/ekran-goruntuleri/04-randevu-listesi.png" alt="Randevu listesi" width="49%">
+  <img src="docs/ekran-goruntuleri/05-yeni-randevu-ai.png" alt="Yeni randevu ve yapay zekâ önerisi" width="49%">
+</p>
+
+**Muayene ve hasta yönetimi**
+
+<p>
+  <img src="docs/ekran-goruntuleri/06-muayene-ai-ozet.png" alt="Muayene ve yapay zekâ geçmiş özeti" width="49%">
+  <img src="docs/ekran-goruntuleri/07-hasta-listesi.png" alt="Hasta listesi" width="49%">
+</p>
+
+**Yönetim (sadece Yönetici)**
+
+<p>
+  <img src="docs/ekran-goruntuleri/08-doktor-yonetimi.png" alt="Doktor yönetimi" width="49%">
+  <img src="docs/ekran-goruntuleri/09-poliklinik-yonetimi.png" alt="Poliklinik yönetimi" width="49%">
+</p>
+
 ## Özellikler
 
 - **Giriş ve roller:** Yönetici, Sekreter ve Doktor rolleri. Her rol yalnızca kendi ekranlarını görür; yetki kontrolü servis katmanında da yapılır.
