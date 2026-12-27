@@ -15,7 +15,7 @@ Ekran Görüntüleri:
 <img width="1917" height="1025" alt="Ekran görüntüsü 2026-12-26 220614" src="https://github.com/user-attachments/assets/8024a9c7-e830-4805-870f-c82db2414663" />
 <img width="1917" height="1017" alt="Ekran görüntüsü 2026-12-26 220632" src="https://github.com/user-attachments/assets/a0f63651-0ea6-471b-a1f5-c4704c2ae37b" />
 <img width="1917" height="1010" alt="Ekran görüntüsü 2026-12-26 220648" src="https://github.com/user-attachments/assets/e8a2a8cf-cac5-42a4-ae03-33e293ae394c" />
-
+<img width="980" height="618" alt="Ekran görüntüsü 2026-12-27 133116" src="https://github.com/user-attachments/assets/bb52ac85-e599-499f-8043-ad02430370d9" />
 
 ## Özellikler
 
