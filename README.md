@@ -7,6 +7,7 @@ Fırat Üniversitesi, Yazılım Mühendisliği – YMH219 Nesne Tabanlı Program
 MediPlan, bir kliniğin hasta, doktor, poliklinik ve randevu işlerini tek bir masaüstü uygulamasında toplar. Sekreter randevu verir, doktor muayene kaydını girer, yönetici poliklinik ve doktorları yönetir. Poliklinik önerisi ve hasta geçmişi özeti için yapay zekâ (Google Gemini) kullanılır.
 
 Ekran Görüntüleri:
+<img width="980" height="618" alt="Ekran görüntüsü 2026-12-27 133116" src="https://github.com/user-attachments/assets/bb52ac85-e599-499f-8043-ad02430370d9" />
 <img width="1912" height="1020" alt="Ekran görüntüsü 2026-12-26 220329" src="https://github.com/user-attachments/assets/00b538a4-cd67-4555-a371-5c59eb800f0f" />
 <img width="1917" height="1018" alt="Ekran görüntüsü 2026-12-26 220341" src="https://github.com/user-attachments/assets/e07102c3-f6b5-4e01-bdec-d1423e7f999a" />
 <img width="1910" height="1005" alt="Ekran görüntüsü 2026-12-26 220402" src="https://github.com/user-attachments/assets/2e56059c-bc0b-4754-afc6-c976cb21da22" />
@@ -15,7 +16,7 @@ Ekran Görüntüleri:
 <img width="1917" height="1025" alt="Ekran görüntüsü 2026-12-26 220614" src="https://github.com/user-attachments/assets/8024a9c7-e830-4805-870f-c82db2414663" />
 <img width="1917" height="1017" alt="Ekran görüntüsü 2026-12-26 220632" src="https://github.com/user-attachments/assets/a0f63651-0ea6-471b-a1f5-c4704c2ae37b" />
 <img width="1917" height="1010" alt="Ekran görüntüsü 2026-12-26 220648" src="https://github.com/user-attachments/assets/e8a2a8cf-cac5-42a4-ae03-33e293ae394c" />
-<img width="980" height="618" alt="Ekran görüntüsü 2026-12-27 133116" src="https://github.com/user-attachments/assets/bb52ac85-e599-499f-8043-ad02430370d9" />
+
 
 ## Özellikler
 
