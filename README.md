@@ -8,34 +8,17 @@ MediPlan, bir kliniğin hasta, doktor, poliklinik ve randevu işlerini tek bir m
 
 ## Ekran görüntüleri
 
-**Giriş ve panel (açık ve koyu tema)**
+<img width="980" height="618" alt="Ekran görüntüsü 2026-12-27 133116" src="https://github.com/user-attachments/assets/935ab2f6-3841-46b6-8d96-17774802aee1" />
+<img width="1912" height="1020" alt="Ekran görüntüsü 2026-12-26 220329" src="https://github.com/user-attachments/assets/006817e4-b3d3-44e6-8f17-45e74282805d" />
+<img width="1917" height="1018" alt="Ekran görüntüsü 2026-12-26 220341" src="https://github.com/user-attachments/assets/05f09d33-e62e-4b15-80e3-a111b8edeabe" />
+<img width="1917" height="1025" alt="Ekran görüntüsü 2026-12-26 220614" src="https://github.com/user-attachments/assets/e529b08b-bb21-4d3f-9e1a-0b828e7738b0" />
+<img width="1397" height="912" alt="Ekran görüntüsü 2026-12-26 220140" src="https://github.com/user-attachments/assets/a186032d-1bf2-44fe-a00f-1541b3570be7" />
+<img width="1910" height="1005" alt="Ekran görüntüsü 2026-12-26 220402" src="https://github.com/user-attachments/assets/24c32246-4122-4326-870d-8bc9b941f057" />
+<img width="1917" height="1015" alt="Ekran görüntüsü 2026-12-26 220454" src="https://github.com/user-attachments/assets/bee8b727-5cf9-4ee0-a0d4-72065a86ae2d" />
+<img width="1917" height="1017" alt="Ekran görüntüsü 2026-12-26 220632" src="https://github.com/user-attachments/assets/09e762b1-3fbd-4f59-a450-8981d3db79d5" />
+<img width="1917" height="1010" alt="Ekran görüntüsü 2026-12-26 220648" src="https://github.com/user-attachments/assets/cae9cd34-3922-409a-98ed-5b382d4755e0" />
+<img width="1917" height="1021" alt="Ekran görüntüsü 2026-12-26 220515" src="https://github.com/user-attachments/assets/d7640dad-35a4-4c10-8941-db929b611ca0" />
 
-<p>
-  <img src="docs/ekran-goruntuleri/01-giris.png" alt="Giriş ekranı" width="32%">
-  <img src="docs/ekran-goruntuleri/02-panel-acik.png" alt="Panel, açık tema" width="32%">
-  <img src="docs/ekran-goruntuleri/03-panel-koyu.png" alt="Panel, koyu tema" width="32%">
-</p>
-
-**Randevu ve yapay zekâ ile poliklinik önerisi**
-
-<p>
-  <img src="docs/ekran-goruntuleri/04-randevu-listesi.png" alt="Randevu listesi" width="49%">
-  <img src="docs/ekran-goruntuleri/05-yeni-randevu-ai.png" alt="Yeni randevu ve yapay zekâ önerisi" width="49%">
-</p>
-
-**Muayene ve hasta yönetimi**
-
-<p>
-  <img src="docs/ekran-goruntuleri/06-muayene-ai-ozet.png" alt="Muayene ve yapay zekâ geçmiş özeti" width="49%">
-  <img src="docs/ekran-goruntuleri/07-hasta-listesi.png" alt="Hasta listesi" width="49%">
-</p>
-
-**Yönetim (sadece Yönetici)**
-
-<p>
-  <img src="docs/ekran-goruntuleri/08-doktor-yonetimi.png" alt="Doktor yönetimi" width="49%">
-  <img src="docs/ekran-goruntuleri/09-poliklinik-yonetimi.png" alt="Poliklinik yönetimi" width="49%">
-</p>
 
 ## Özellikler
 
